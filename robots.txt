@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aminebnr-wq.github.io/FitBNR-Official-Acquisition-Showcase/sitemap.xml

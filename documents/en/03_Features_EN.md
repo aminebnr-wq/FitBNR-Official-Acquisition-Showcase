@@ -18,7 +18,7 @@ This document provides a **code-verified inventory** of all features in FitBNR (
 | 5 | **Native Hardware Step Counter & Calorie Burn** | **Fully Implemented** | `StepCounterManager.kt` (`TYPE_STEP_COUNTER` & `TYPE_STEP_DETECTOR`) |
 | 6 | **Hydration & Creatine Daily Adherence Trackers** | **Fully Implemented** | `CreatineTrackerCard.kt`, `WaterTrackerCardComponent`, `DailyLogRepository.kt` |
 | 7 | **Workout Studio (6 Splits + Custom Builder)** | **Fully Implemented** | `WorkoutTabContent.kt`, `WorkoutRoutineRepository.kt` |
-| 8 | **57-Exercise Catalog & 56 `.webp` Illustrations** | **Fully Implemented** | `WorkoutComponents.kt` (`PRESET_EXERCISES`), `assets/exercises/` |
+| 8 | **56-Exercise Catalog & 56 `.webp` Illustrations** | **Fully Implemented** | `WorkoutComponents.kt` (`PRESET_EXERCISES`, 56 items), `assets/exercises/` (56 `.webp` files) |
 | 9 | **Live Session Timer, Rest Countdown & Notification** | **Fully Implemented** | `HomeViewModel.kt`, `LiveWorkoutNotificationManager.kt` |
 | 10 | **Start/End Workout Time Steppers (Auto/Manual)** | **Fully Implemented** | `EditWorkoutTimeDialog.kt` |
 | 11 | **Exercise Reordering (Live & Custom Builder)** | **Fully Implemented** | `WorkoutTabContent.kt` (Move Up/Down in menu & builder) |
@@ -52,30 +52,31 @@ This document provides a **code-verified inventory** of all features in FitBNR (
 ### 2.1 Daily Performance Command Center
 - **Description**: Consolidates hardware step tracking (goal ring, active kcal, distance, active minutes), water intake quick-add (`+250ml`, `+500ml`), creatine lock/unlock toggle, and calorie/macro progress into one scrollable dashboard.
 - **User Benefit**: Eliminates switching between multiple health apps; all daily discipline metrics are visible in 2 seconds.
-- **Screenshot**: `screenshots/en/05_home_dashboard_steps_hydration.jpg`, `screenshots/en/06_home_dashboard_calories_macros.jpg`
+- **Screenshot**: `screenshots/feature-highlights/01_home_night_theme.jpg`, `screenshots/en/02_en_home_targets_meals.jpg`
 - **Commercial Relevance**: High daily open frequency creates strong retention and prime placement for subscription upsells or contextual supplement partnerships.
 
 ### 2.2 Gym Workout Studio & Live Session Execution
-- **Description**: Provides 6 curated gym splits, a custom routine builder, 57 exercises with 56 `.webp` illustrations, live set/weight/rep logging, rest timer presets, Start/End time steppers, and a persistent Android notification shade tracker.
+- **Description**: Provides 6 curated gym splits, a custom routine builder, 56 exercises with 56 `.webp` illustrations, live set/weight/rep logging, rest timer presets, Start/End time steppers, and a persistent Android notification shade tracker.
 - **User Benefit**: Athletes log workouts hands-free between sets without losing timer state when switching apps.
-- **Screenshot**: `screenshots/feature-highlights/01_workout_studio_splits.png`, `screenshots/feature-highlights/02_live_workout_notification.png`, `screenshots/ar/01_ar_workout_studio_day_mode.jpg` *(Note: Day Mode AR screen referenced in `screenshots/README.md`)*
+- **Screenshot**: `screenshots/feature-highlights/05_ai_5day_hybrid_split.jpg`, `screenshots/en/10_en_workouts_ready_splits.jpg`, `screenshots/en/11_en_workouts_exercise_library.jpg`
 - **Commercial Relevance**: Core engagement engine; custom routines, unlimited splits, and advanced overload analytics are proven SaaS paywall triggers.
 
 ### 2.3 3-Head Deltoid Muscle Recovery Heatmap & Vector Anatomical Body Map
 - **Description**: Separates Anterior, Lateral, and Posterior deltoids alongside 13 other muscle groups (16 total). Renders Male and Female Front/Back vector body maps with color-coded readiness and a touch drawer showing recent exercises targeting each muscle.
 - **User Benefit**: Prevents overtraining and injury by visualizing which exact shoulder head or muscle group needs rest.
+- **Screenshot**: `screenshots/feature-highlights/02_anatomical_map_front.jpg`, `screenshots/feature-highlights/03_anatomical_map_back.jpg`, `screenshots/feature-highlights/04_muscle_recovery_3_deltoids.jpg`
 - **Commercial Relevance**: Visually distinctive flagship feature for App Store / Play Store screenshots and premium tier differentiation.
 
 ### 2.4 Multi-AI Food Logger & Community Nutrition Cache
 - **Description**: Accepts natural language meal descriptions in English, Arabic, French, or Darija, as well as meal photographs (Gemini Vision), with automatic failover to Groq Llama and an offline fallback parser. Verified results are cached in Firestore `global_food_database`, and users can adjust individual food item grams post-analysis.
 - **User Benefit**: Logs complex regional meals (e.g., Arabic/home-cooked dishes) in seconds without manual ingredient searching.
-- **Screenshot**: `screenshots/en/12_ai_nutrition_macro_center.jpg`, `screenshots/ar/02_ar_ai_food_logger.png`
+- **Screenshot**: `screenshots/en/13_en_nutrition_macro_center.jpg`, `screenshots/feature-highlights/07_ai_photo_meal_analyzer.jpg`
 - **Commercial Relevance**: AI photo/text food scanning is one of the highest-converting paid subscription features in fitness apps, while Firestore caching steadily lowers per-query API costs.
 
-### 2.5 Metabolic Biomarkers, Weight Analytics & Daily History
-- **Description**: Calculates Mifflin-St Jeor BMR/TDEE, tracks body weight history with trend charts, and archives complete daily snapshots (meals, workouts, water, steps) in Firestore.
-- **User Benefit**: Gives users scientific clarity on calorie targets and long-term body composition progress.
-- **Screenshot**: `screenshots/en/07_analytics_weight_trend.jpg`, `screenshots/en/08_daily_history_logs.jpg`, `screenshots/en/09_clinical_biomarkers.jpg`
+### 2.5 Metabolic Metrics, Weight Analytics & Daily History
+- **Description**: Calculates Mifflin-St Jeor BMR/TDEE estimates, tracks body weight history with trend charts, and archives daily snapshots (meals, workouts, water, steps) in Firestore.
+- **User Benefit**: Gives users structured estimates for calorie targets and long-term body composition progress.
+- **Screenshot**: `screenshots/feature-highlights/09_weight_trend_analytics.jpg`, `screenshots/en/04_en_daily_history_logs.jpg`, `screenshots/en/16_en_profile_biomarkers.jpg`
 - **Commercial Relevance**: Long-term historical data increases user switching costs and lifetime retention.
 
 ---
@@ -87,7 +88,7 @@ This document provides a **code-verified inventory** of all features in FitBNR (
 | **UI Framework** | Legacy XML / Basic Views | **100% Jetpack Compose + Material 3** | Compose + Wear OS Companion |
 | **Bilingual & RTL** | English only | **Full EN (LTR) + AR (RTL) Mirroring** | Multi-language (FR, ES, DE, TR) |
 | **Themes** | Dark or Light only | **Night Slate + Day Ivory** | Branded White-Label Themes |
-| **Workout Library** | Text list | **57 Exercises + 56 `.webp` Illustrations** | Video demos + Form AI |
+| **Workout Library** | Text list | **56 Exercises + 56 `.webp` Illustrations** | Video demos + Form AI |
 | **Muscle Recovery** | None or generic "Shoulders" | **16 Groups + 3 Separate Deltoid Heads** | Weekly volume & fatigue periodization |
 | **Nutrition AI** | Manual search only | **Gemini Vision/Text + Groq + Firestore Cache** | Barcode scanner + Meal plans |
 | **Step Tracking** | Google Fit dependency | **Native Hardware `TYPE_STEP_COUNTER`** | Health Connect + Garmin/Watch sync |

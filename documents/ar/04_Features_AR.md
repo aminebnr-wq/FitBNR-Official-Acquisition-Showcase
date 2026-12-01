@@ -18,7 +18,7 @@
 | 5 | **عداد الخطوات الأصيل من مستشعر الجهاز** | **منفذة بالكامل** | `StepCounterManager.kt` (`TYPE_STEP_COUNTER`) |
 | 6 | **تتبع شرب الماء والالتزام بالكرياتين** | **منفذة بالكامل** | `CreatineTrackerCard.kt`, `DailyLogRepository.kt` |
 | 7 | **استوديو التمارين (6 برامج جاهزة + بناء برنامج خاص)** | **منفذة بالكامل** | `WorkoutTabContent.kt`, `WorkoutRoutineRepository.kt` |
-| 8 | **مكتبة 57 تمريناً مع 56 رسماً توضيحياً (`.webp`)** | **منفذة بالكامل** | `WorkoutComponents.kt`, `assets/exercises/` |
+| 8 | **مكتبة 56 تمريناً مع 56 رسماً توضيحياً (`.webp`)** | **منفذة بالكامل** | `WorkoutComponents.kt` (`PRESET_EXERCISES`, 56)، `assets/exercises/` (56 ملفاً) |
 | 9 | **مؤقت الجلسة والراحة مع إشعار دائم في النظام** | **منفذة بالكامل** | `LiveWorkoutNotificationManager.kt` |
 | 10 | **تعديل وقت بداية ونهاية التمرين (تلقائي / يدوي)** | **منفذة بالكامل** | `EditWorkoutTimeDialog.kt` |
 | 11 | **إعادة ترتيب التمارين (أثناء الجلسة وفي المنشئ)** | **منفذة بالكامل** | `WorkoutTabContent.kt` |

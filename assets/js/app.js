@@ -39,19 +39,42 @@
     });
   });
 
-  // Lightbox
+  // Lightbox with keyboard accessibility
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightboxImg");
   const lbClose = document.getElementById("lightboxClose");
-  document.querySelectorAll(".shot-card img").forEach((img) => {
-    img.addEventListener("click", () => {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.classList.add("open");
+
+  function openLightbox(img) {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add("open");
+    if (lbClose) lbClose.focus();
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+  }
+
+  document.querySelectorAll(".shot-card").forEach((card) => {
+    const img = card.querySelector("img");
+    if (!img) return;
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", img.alt || "View screenshot");
+    card.addEventListener("click", () => openLightbox(img));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(img);
+      }
     });
   });
-  if (lbClose) lbClose.addEventListener("click", () => lb.classList.remove("open"));
-  if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lb && lb.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
 
   // Configurable contact links (only rendered if configured in config.js)
   const cfg = window.FITBNR_CONFIG || {};
@@ -76,7 +99,7 @@
       items.push(`<a class="btn btn-secondary" href="https://wa.me/${whatsapp}" target="_blank" rel="noopener noreferrer" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>`);
     }
     if (items.length === 0) {
-      contactList.innerHTML = `<p class="lead" data-en="Contact details coming soon." data-ar="بيانات التواصل ستتوفر قريباً.">Contact details coming soon.</p>`;
+      contactList.innerHTML = `<p class="lead" data-en="Contact details coming soon. Interested buyers may open an inquiry via the GitHub repository or check back once direct contact channels are published." data-ar="بيانات التواصل ستتوفر قريباً. يمكن للمشترين المهتمين فتح استفسار عبر مستودع GitHub أو العودة فور نشر قنوات التواصل المباشر.">Contact details coming soon. Interested buyers may open an inquiry via the GitHub repository or check back once direct contact channels are published.</p>`;
     } else {
       contactList.innerHTML = items.join("");
     }
